@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>CEOキッズアカデミー 六甲教室 春の新クラス</title>
 <meta name="claude:search" content="子ども向け起業家教室の六甲教室を紹介する、広告用のランディングページ。生徒のクラウドファンディング達成額やコンテスト受賞などの実績、新クラスの日程、講師、料金、アクセスを掲載し、保護者説明会の日程を選んで申し込める。青と黄色の大胆な配色で、写真を大きく使った縦長の募集ページ。">
-<meta name="description" content="小学6年生が111人から548,000円を集めた教室。CEOキッズアカデミー直営校 六甲教室、2027年春の新クラス生徒募集。無料の保護者説明会受付中。">
+<meta name="description" content="話題の子ども向け起業スクール。小学6年生が111人から548,000円を集めた教室。CEOキッズアカデミー直営校 六甲教室、2027年春の新クラス生徒募集。無料の保護者説明会受付中。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -38,9 +38,12 @@ header .btn{min-height:44px;font-size:14px;padding:0 18px;box-shadow:0 4px 0 #b8
 
 /* hero */
 .hero{padding:0;background:var(--deep);color:#fff;overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover;opacity:.55}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,42,122,.2) 0%,rgba(12,42,122,.92) 78%)}
-.hero .wrap{position:relative;z-index:1;min-height:min(88vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:56px}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) 70% 30%/cover;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,42,122,.45) 0%,rgba(12,42,122,.94) 70%)}
+.hero .wrap{position:relative;z-index:1;min-height:min(88vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:72px;padding-bottom:56px}
+.hero .svc{margin:0 0 16px;font-weight:900;font-size:clamp(17px,3.6vw,24px);line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero .svc span{background:var(--red);color:#fff;padding:2px 10px;border-radius:6px;margin-right:8px;font-size:.8em;vertical-align:2px}
+.hero .svc b{font-family:"Shippori Mincho B1",serif;font-size:1.35em;color:#fff;letter-spacing:.04em}
 .hero .tag{align-self:flex-start;background:var(--sun);color:var(--deep);font-weight:900;padding:6px 16px;border-radius:6px;font-size:15px;margin-bottom:20px;transform:rotate(-2deg)}
 .hero h1{font-size:clamp(34px,7.4vw,72px);line-height:1.18}
 .hero h1 em{font-style:normal;color:var(--sun);font-size:1.18em}
@@ -58,6 +61,16 @@ header .btn{min-height:44px;font-size:14px;padding:0 18px;box-shadow:0 4px 0 #b8
 .proof .d{font-size:13.5px;font-weight:700;line-height:1.5;display:block;margin-top:6px}
 @media(max-width:820px){.proof ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.proof li:nth-child(3){border:0}}
 
+/* about */
+.about{background:#fff;border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about .big{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,2.8vw,26px);line-height:1.6;margin:22px 0 0}
+.about .big em{font-style:normal;color:var(--blue)}
+.about .txt p{margin:0 0 16px}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14.5px}
+.facts b{color:var(--red)}
+@media(max-width:780px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 /* ruler */
 .ruler{background:var(--paper)}
 .ruler h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
@@ -119,13 +132,24 @@ header .btn{min-height:44px;font-size:14px;padding:0 18px;box-shadow:0 4px 0 #b8
 .voices{background:var(--paper);border-top:1px solid var(--line)}
 .vs{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .v{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line)}
-.v q{display:block;font-weight:700;font-size:16.5px;line-height:1.6;quotes:"「" "」"}
-.v span{display:block;margin-top:10px;font-size:13px;color:#6b6758}
+.v q{display:block;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:18px;line-height:1.5;quotes:"「" "」";color:var(--blue)}
+.v p{margin:10px 0 0;font-size:14.5px;line-height:1.75}
+.v span{display:block;margin-top:12px;font-size:13px;color:#6b6758;font-weight:700}
+.grads{margin-top:48px}
+.grads h3{font-size:20px;margin-bottom:14px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gl div{background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px}
+.gl b{display:block;color:var(--sun);font-size:22px;font-family:"Shippori Mincho B1",serif}
+.gl p{margin:4px 0 0;font-size:14px;line-height:1.6}
 @media(max-width:820px){.vs{grid-template-columns:minmax(0,1fr)}}
 .src{font-size:13px;color:#6b6758;margin-top:14px}
-.media{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
-.media b{font-size:14px;margin-right:6px}
-.media span{background:var(--deep);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:8px}
+.mediasec{background:var(--sun)}
+.mediasec .kick{background:var(--deep);color:#fff}
+.ml{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ml div{background:#fff;border-radius:14px;padding:18px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+.ml small{font-size:12.5px;font-weight:700;color:#6b6758}
+.ml b{font-size:16.5px;line-height:1.45;color:var(--deep)}
+@media(max-width:820px){.ml{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* price */
 .price{background:#fff}
@@ -173,7 +197,7 @@ footer a{color:#fff}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(12,42,122,.96);display:flex;gap:10px;align-items:center;justify-content:center;transform:translateY(110%);transition:transform .3s}
 .bar.on{transform:none}
 .bar .btn{flex:1;max-width:520px;min-height:52px;font-size:16px}
-.bar span{color:#fff;font-size:12px;font-weight:700;line-height:1.3;max-width:9em}
+.bar span{color:#fff;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap}
 
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;z-index:40;transition:.3s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -195,6 +219,7 @@ footer a{color:#fff}
 <section class="hero">
   <div class="bg" role="img" aria-label="国連機関WIPO主催の発表会で登壇する生徒"></div>
   <div class="wrap">
+    <p class="svc"><span>話題沸騰の</span>子ども向け起業スクール<br><b>CEOキッズアカデミー</b></p>
     <span class="tag" id="hTag">2027年春 新クラス生徒募集</span>
     <h1 id="hTitle">小学6年生が、<br><em>111人</em>から<em>54万円</em>を<br>集めた教室。</h1>
     <p id="hLead">テストの点数ではなく「世の中に出したもの」で成長を測る、子どものための起業家教室。アイデアを形にし、人に伝え、応援を集める。その経験を、六甲で。</p>
@@ -208,6 +233,22 @@ footer a{color:#fff}
 
 <section class="proof">
   <div class="wrap"><ul id="proof"></ul></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap fade">
+    <div>
+      <span class="kick">はじめての方へ</span>
+      <h2>CEOキッズアカデミーとは</h2>
+      <p class="big">次世代の子どもたちに<br><em>「自分で仕事と価値を生み出す力」</em>を育てる教育事業です。</p>
+    </div>
+    <div class="txt">
+      <p>英語やプログラミングと同じように、これからの時代を生きる子どもたちには、お金やビジネスについて学ぶ機会が必要です。しかし日本では、子どものうちから本格的にビジネスを学べる機会は、まだ限られています。</p>
+      <p>CEOキッズアカデミーは、その教育環境を変えるために生まれた、アメリカ発の子ども向けビジネススクールです。日米で活躍する起業家・イゲット千恵子が、日本の家庭向けに開発しました。</p>
+      <p>起業家教育を通じて、経済的に自立し、社会に貢献できる人を育てる。子どもたちの未来を変えることで、日本の未来も変えていくことを目指しています。</p>
+      <ul class="facts"><li><b>年長</b>から学べる</li><li><b>教室</b>と<b>オンライン</b></li><li>教室もオンラインも<b>同じ授業内容</b></li></ul>
+    </div>
+  </div>
 </section>
 
 <section class="ruler">
@@ -264,8 +305,19 @@ footer a{color:#fff}
     <span class="kick">受講生・保護者の声</span>
     <h2>「学校では教えてくれないこと」が<br>たくさんありました。</h2>
     <div class="vs" id="vs"></div>
-    <p class="src">全国の受講生・保護者の声より抜粋（CEOキッズアカデミー公式サイト）</p>
-    <div class="media" id="media"><b>メディア掲載</b></div>
+    <p class="src">全国の受講生・保護者の声より要約（<a href="https://ceokidsacademy.com/voices/" target="_blank" rel="noopener">公式サイトの「受講生の声」</a>に全文と、ほかの受講生・保護者の声を掲載）</p>
+    <div class="grads">
+      <h3>全国の受講生は、こんな挑戦をしています</h3>
+      <div class="gl" id="gl"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mediasec">
+  <div class="wrap fade">
+    <span class="kick">メディア掲載</span>
+    <h2>テレビ・新聞・雑誌で<br>取り上げられています。</h2>
+    <div class="ml" id="media"></div>
   </div>
 </section>
 
@@ -326,7 +378,7 @@ footer a{color:#fff}
   </div>
 </footer>
 
-<div class="bar" id="bar"><span id="barTxt">保護者説明会 受付中</span><a class="btn" href="#entry">無料で予約する</a></div>
+<div class="bar" id="bar"><span id="barTxt">保護者説明会<br>受付中</span><a class="btn" href="#entry">無料で予約する</a></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -390,20 +442,36 @@ const COMMON = {
   ],
   skills:["調べる力","まとめる力","伝える力","やり抜く力","リーダーシップ","お金の知識"],
   voices: [
-    {q:"学校では教えてくれないことがたくさんありました。", s:"中学2年生"},
-    {q:"授業を受けてみて、人とお金の見方が変わりました。", s:"小学6年生"},
-    {q:"「ビジネスとは何か」をつかんでくれたと感じました。", s:"小学4年生の保護者"},
-    {q:"自分の夢の実現のために頑張れました。", s:"高校3年生"},
-    {q:"大人も学ぶことが多い内容", s:"小学1年生の保護者"},
-    {q:"普段の会話ではでてこない意見や考えを聞けて", s:"小学3年生・5年生の保護者"}
+    {q:"自分の夢の実現のために頑張れました。", p:"クラウドファンディングに挑戦し、自分でビジネスを考えて形にする楽しさを知った。大学でも挑戦を続けたい。", s:"高校3年生（オンライン教室）"},
+    {q:"学校では教えてくれないことがたくさんありました。", p:"学校に通えなかった時期に、オンラインでやりたいビジネスを考えた。自分で作ったトランプを、知らない人が買ってくれて驚いた。", s:"中学2年生（対面・オンライン教室）"},
+    {q:"授業を受けてみて、人とお金の見方が変わりました。", p:"レモネードの授業で、原価・売価・利益を学んだのが特に楽しかった。", s:"小学6年生（対面教室）"},
+    {q:"「ビジネスとは何か」をつかんでくれたと感じました。", p:"親も教えやすい分かりやすい内容で、家でも学べる教材が魅力でした。", s:"小学4年生の保護者（オンライン教室）"},
+    {q:"普段の会話ではでてこない意見や考えを聞けて", p:"兄弟でアイデアを次々に出し、父親も一緒に取り組めた。学校の勉強には乗り気でない長男が、生き生きと話す姿に驚いた。", s:"小学3年生・5年生の保護者（オンライン教室）"},
+    {q:"大人も学ぶことが多い内容", p:"経営を考えたことがなく新鮮だった。近所のレストランの人気の差を、家族で考えるきっかけになった。", s:"小学1年生の家族（対面教室）"}
   ],
-  media:["テレビ東京 ワールドビジネスサテライト","NHK","フジテレビ めざましテレビ","TBS THE TIME,","ABC newsおかえり","神戸新聞","経済界"],
+  grads: [
+    {a:"11歳", p:"そうめん業界を守るため、オリジナルのそうめんを開発"},
+    {a:"12歳", p:"小学6年生でブランディング会社を設立"},
+    {a:"12歳", p:"小学6年生で本を出版"},
+    {a:"13歳", p:"鉱物好きの仲間のための会社を設立"},
+    {a:"15歳", p:"好きなことを軸にデザイン会社を設立"},
+    {a:"16歳", p:"不登校の時期に磨いたマジックで、プロマジシャンに"}
+  ],
+  media:[
+    {k:"テレビ東京",n:"ワールドビジネスサテライト"},{k:"NHK",n:"沼にはまってみた"},{k:"フジテレビ",n:"めざましテレビ"},{k:"TBS",n:"THE TIME,"},
+    {k:"ABCテレビ",n:"newsおかえり"},{k:"新聞",n:"神戸新聞"},{k:"月刊誌",n:"経済界"},{k:"海外",n:"タイのテレビ番組"}
+  ],
   price:[{b:"入会金",v:"16,500",u:"円（税込）"},{b:"教材費（アドバンスコース入会時）",v:"3,300",u:"円（税込）"},{b:"受講料",v:"説明会でご案内",u:""}],
   faq:[
-    {q:"何歳から通えますか？",a:"アドバンスコースは新小学3年生から大学生までが対象です。幼児・低学年向けのベーシックコースもあります。"},
-    {q:"教室とオンライン、どちらがいいですか？",a:"六甲教室では日曜の教室クラスと、金曜夜のオンラインクラスを選べます。内容は同じアドバンスコースです。"},
-    {q:"親がビジネス経験ゼロでも大丈夫ですか？",a:"大丈夫です。授業は講師が進めます。ご家庭では、お子さんが話す内容を聞いてあげてください。"},
-    {q:"受験に役立ちますか？",a:"事業計画や発表の経験は、総合型選抜や留学奨学金の面接で語れる実績になります。中高生向けの受験対策コースもあります。"},
+    {q:"何歳から受講できますか？",a:"年長〜小学2年生はベーシックコース、小学3年生から大学生まではアドバンスコースです。六甲教室の今春の新クラスは、新小学3年生〜大学生のアドバンスコースと、中学生〜高校2年生の受験対策コースです。"},
+    {q:"具体的にどんなことを学び、どんな力が身につきますか？",a:"ジューススタンドを題材に、原価・売価・利益といったお金の基本から始めます。お店の企画、新しい事業の企画、クラウドファンディングの仕組みへと進み、最後は事業計画を大会で発表します。調べる力、まとめる力、伝える力、やり抜く力、リーダーシップが育ちます。"},
+    {q:"将来、起業家を目指していなくても学ぶ意味はありますか？",a:"あります。学ぶのは「社長になる方法」だけではありません。自分の個性を生かす力、自分で考えて動く「生きる力」は、どんな仕事に就いても役立ちます。"},
+    {q:"受講料や、ビジネス・投資の実践にかかる費用はどれくらいですか？",a:"入会金16,500円（税込）、教材費3,300円（税込）です。教材費は入会時の1回のみで、毎月はかかりません。月々の受講料は教室ごとに異なるため、説明会でご案内します。実践で別に費用がかかるかどうかも、説明会で具体的にお答えします。"},
+    {q:"入会前に体験レッスンを受けることはできますか？",a:"できます。説明会は保護者向けで、お子さんには体験レッスンをおすすめしています。対面教室は教室またはZoom、オンライン教室はZoomで受けられます。"},
+    {q:"勉強が苦手な子どもでも、授業についていけますか？",a:"大丈夫です。座って聞くだけの授業ではなく、考えて発表する時間が中心です。正解のない問題を扱い、講師がアイデアを否定せずに良い点を伸ばします。学校の勉強に乗り気でなかったお子さんが、生き生きと話すようになったという声もあります。"},
+    {q:"投資は学べないのでしょうか？",a:"学べます。小学3年生から受講できる「CEO子ども投資家コース」があります。六甲教室での開講予定は、説明会でご確認ください。"},
+    {q:"教室とオンライン、どちらがいいですか？",a:"同じコースなら授業内容は同じです。六甲教室では日曜の教室クラスと、金曜夜のオンラインクラスを選べます。途中で切り替えることもできます。"},
+    {q:"親がビジネス経験ゼロでも大丈夫ですか？",a:"大丈夫です。授業は講師が進めます。毎回宿題があるので、低学年のうちはご家庭で少し手伝ってあげてください。"},
     {q:"説明会に参加したら入会しないといけませんか？",a:"いいえ。説明会は無料で、入会の判断はそのあとで大丈夫です。"}
   ]
 };
@@ -421,8 +489,9 @@ $("#flow").innerHTML=C.flow.map(x=>`<li><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></
 $("#skills").innerHTML=C.skills.map(x=>`<span>${esc(x)}</span>`).join("");
 $("#cls").innerHTML=S.classes.map(x=>`<div class="cl"><span class="badge">${esc(x.badge)}</span><h3>${esc(x.h)}</h3><div class="when">${esc(x.when)}</div><p>${esc(x.p)}</p><div class="start">${esc(x.start)}</div></div>`).join("");
 $("#tName").textContent=S.teacher.name;$("#tQuote").textContent=S.teacher.quote;$("#tBio").textContent=S.teacher.bio;$("#tImg").src=S.teacher.img;
-$("#vs").innerHTML=C.voices.map(x=>`<div class="v"><q>${esc(x.q)}</q><span>${esc(x.s)}</span></div>`).join("");
-$("#media").innerHTML+=C.media.map(x=>`<span>${esc(x)}</span>`).join("");
+$("#vs").innerHTML=C.voices.map(x=>`<div class="v"><q>${esc(x.q)}</q><p>${esc(x.p)}</p><span>${esc(x.s)}</span></div>`).join("");
+$("#media").innerHTML=C.media.map(x=>`<div><small>${esc(x.k)}</small><b>${esc(x.n)}</b></div>`).join("");
+$("#gl").innerHTML=C.grads.map(x=>`<div><b>${esc(x.a)}</b><p>${esc(x.p)}</p></div>`).join("");
 $("#pt").innerHTML=C.price.map(x=>`<div><b>${esc(x.b)}</b><strong>${esc(x.v)}</strong><small>${esc(x.u)}</small></div>`).join("");
 $("#faq").innerHTML=C.faq.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("");
 $("#adl").innerHTML=[["住所",S.address],["アクセス",S.access],["電話",S.tel+"（"+S.telNote+"）"]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")+`<dt>地図</dt><dd><a href="${esc(S.map)}" target="_blank" rel="noopener">Googleマップで見る</a></dd>`;
