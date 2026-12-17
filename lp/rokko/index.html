@@ -131,7 +131,7 @@ header .btn{min-height:44px;font-size:14px;padding:0 18px;box-shadow:0 4px 0 #b8
 
 /* classes */
 .classes{background:var(--blue);color:#fff}
-.cls{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cls{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;max-width:900px}
 .cl{background:#fff;color:var(--ink);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
 .cl .badge{align-self:flex-start;font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:6px;background:var(--sun);color:var(--deep)}
 .cl h3{font-size:21px;margin:6px 0}
@@ -424,10 +424,10 @@ const SCHOOL = {
   // ファーストビュー：何の教室か一瞬で分かる部分
   headerLabel: "全国オンライン受講",
   heroSchool: "オンライン受講（全国から参加できます）",
-  heroNote: "オンラインは全国どこからでも受講OK。教室での受講は JR六甲道駅 徒歩5分／阪急六甲駅 徒歩6分",
+  heroNote: "全国どこからでも、ご自宅からZoomで受講できます",
   teacherLabel: "直営校 六甲教室　野崎 智世 先生",
   heroTarget: "小学3年生〜大学生",
-  heroPoints: ["お金と仕事の仕組みを学ぶ","全国どこからでもオンライン","神戸・六甲の教室でも受講可","無料説明会 受付中"],
+  heroPoints: ["お金と仕事の仕組みを学ぶ","全国どこからでもオンライン","自宅から参加できる","無料説明会 受付中"],
   access: "JR六甲道駅 徒歩5分／阪急六甲駅 徒歩6分　オンラインクラスもあり",
   address: "〒657-0029 兵庫県神戸市灘区日尾町2-2-7 西洋建物4F（IGKアフタースクール六甲校 内）",
   tel: "078-862-1104", telNote: "IGK神戸／受付 平日 8:00〜19:00",
@@ -464,8 +464,7 @@ const SCHOOL = {
   ],
   classes: [
     {badge:"オンライン（全国）", h:"子ども起業家アドバンスコース 金曜クラス", when:"第1・第3金曜 20:00〜21:00", p:"新小学3年生〜大学生／月2回", start:"2027年3月5日（金）開講"},
-    {badge:"教室で受講", h:"子ども起業家アドバンスコース 日曜クラス", when:"第1・第3日曜 9:00〜10:00", p:"新小学3年生〜大学生／月2回", start:"2027年2月7日（日）開講"},
-    {badge:"オンライン", h:"総合型選抜・留学奨学金 受験対策コース", when:"曜日・時間は調整中", p:"中学生〜高校2年生", start:"2027年2月開講"}
+    {badge:"オンライン（全国）", h:"総合型選抜・留学奨学金 受験対策コース", when:"曜日・時間は調整中", p:"中学生〜高校2年生", start:"2027年2月開講"}
   ],
   // 説明会で話す内容（教室ごとに変えられる）
   talk: [
@@ -522,7 +521,7 @@ const COMMON = {
     {q:"入会前に体験レッスンを受けることはできますか？",a:"できます。説明会は保護者向けで、お子さんには体験レッスンをおすすめしています。対面教室は教室またはZoom、オンライン教室はZoomで受けられます。"},
     {q:"勉強が苦手な子どもでも、授業についていけますか？",a:"大丈夫です。座って聞くだけの授業ではなく、考えて発表する時間が中心です。正解のない問題を扱い、講師がアイデアを否定せずに良い点を伸ばします。学校の勉強に乗り気でなかったお子さんが、生き生きと話すようになったという声もあります。"},
     {q:"投資は学べないのでしょうか？",a:"学べます。小学3年生から受講できる「CEO子ども投資家コース」があります。六甲教室での開講予定は、説明会でご確認ください。"},
-    {q:"教室とオンライン、どちらがいいですか？",a:"同じコースなら授業内容は同じです。六甲教室では日曜の教室クラスと、金曜夜のオンラインクラスを選べます。途中で切り替えることもできます。"},
+    {q:"住んでいる地域に教室がなくても受講できますか？",a:"できます。授業はオンライン（Zoom）で行うため、全国どこからでもご自宅で受講できます。同じコースなら、教室とオンラインで授業内容は同じです。"},
     {q:"親がビジネス経験ゼロでも大丈夫ですか？",a:"大丈夫です。授業は講師が進めます。毎回宿題があるので、低学年のうちはご家庭で少し手伝ってあげてください。"},
     {q:"説明会に参加したら入会しないといけませんか？",a:"いいえ。説明会は無料で、入会の判断はそのあとで大丈夫です。"}
   ]
@@ -534,7 +533,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const S=SCHOOL,C=COMMON;
 $("#hName").textContent=S.headerLabel||S.name;$("#hSchool").textContent=S.heroSchool;$("#hTarget").textContent=S.heroTarget;
 $("#pts").innerHTML=S.heroPoints.map(x=>`<li>${esc(x)}</li>`).join("");$("#hTag").textContent=S.tag;$("#hAccess").textContent=S.heroNote||S.access;
-$("#cTitle").textContent=S.tag.replace("生徒募集","")+"（オンライン・教室）";
+$("#cTitle").textContent=S.tag.replace("生徒募集","")+"（オンライン）";
 $("#proof").innerHTML=S.proof.map(x=>`<li><span class="n">${x.n}</span><span class="d">${esc(x.d)}</span></li>`).join("");
 $("#cmp").innerHTML=`<div class="row hd"><div class="k"></div><div class="a">よくある習い事</div><div class="b">CEOキッズアカデミー</div></div>`+C.ruler.map(r=>`<div class="row"><div class="k">${esc(r.k)}</div><div class="a">${esc(r.a)}</div><div class="b">${esc(r.b)}</div></div>`).join("");
 $("#rail").innerHTML=S.stories.map(x=>`<article class="card"><img src="${esc(x.img)}" alt="${esc(x.h)}" loading="lazy"><div><b>${esc(x.t)}</b><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></article>`).join("");
