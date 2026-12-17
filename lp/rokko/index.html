@@ -413,7 +413,6 @@ footer a{color:#fff}
         <button class="btn" id="goBtn" type="submit">この日程で申し込む（無料）</button>
         <p class="note">送信後、事務局からZoomの参加URLをメールでお送りします。</p>
       </form>
-      <p class="tel">お電話でも受付中　<a id="telA" href="tel:0788621104">078-862-1104</a><br><span class="note" id="telNote">IGK神戸／受付 平日 8:00〜19:00</span></p>
       <p class="tel mail">メールでのお問い合わせ　<a id="mailA" href="mailto:info@ceokidsacademy.com">info@ceokidsacademy.com</a></p>
     </div>
   </div>
@@ -460,7 +459,6 @@ const SCHOOL = {
   heroPoints: ["お金と仕事の仕組みを学ぶ","全国どこからでもオンライン","自宅から参加できる","無料説明会 受付中"],
   access: "JR六甲道駅 徒歩5分／阪急六甲駅 徒歩6分　オンラインクラスもあり",
   address: "〒657-0029 兵庫県神戸市灘区日尾町2-2-7 西洋建物4F（IGKアフタースクール六甲校 内）",
-  tel: "078-862-1104", telNote: "IGK神戸／受付 平日 8:00〜19:00",
   formUrl: "https://sys.ceokidsacademy.com/schoolinquiry/3",
   detailUrl: "https://sys.ceokidsacademy.com/schoolopendetail/rokko",
   instagram: "https://www.instagram.com/ceo_kidsacademy_rokko/",
@@ -576,9 +574,7 @@ $("#media").innerHTML=C.media.map(x=>`<div><small>${esc(x.k)}</small><b>${esc(x.
 $("#gl").innerHTML=C.grads.map(x=>`<div><b>${esc(x.a)}</b><p>${esc(x.p)}</p></div>`).join("");
 $("#pt").innerHTML=C.price.map(x=>`<div><b>${esc(x.b)}</b><strong>${esc(x.v)}</strong><small>${esc(x.u)}</small></div>`).join("");
 $("#faq").innerHTML=C.faq.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("");
-$("#adl").innerHTML=[["運営","CEOキッズアカデミー"],["講師担当",S.teacherLabel||S.teacher.name],["受講方法","オンライン（全国どこからでも）／教室（神戸市灘区）"],["教室所在地",S.address],["教室アクセス",S.access],["電話",S.tel+"（"+S.telNote+"）"],["メール",C.mail]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")+`<dt>地図</dt><dd><a href="${esc(S.map)}" target="_blank" rel="noopener">Googleマップで見る</a></dd>`;
-$("#telA").addEventListener("click",()=>{try{window.fbq&&fbq('track','Contact')}catch(e){}});
-$("#telA").textContent=S.tel;$("#telA").href="tel:"+S.tel.replace(/-/g,"");$("#telNote").textContent=S.telNote;
+$("#adl").innerHTML=[["運営","CEOキッズアカデミー"],["講師担当",S.teacherLabel||S.teacher.name],["受講方法","オンライン（全国どこからでも）／教室（神戸市灘区）"],["教室所在地",S.address],["教室アクセス",S.access],["メール",C.mail]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")+`<dt>地図</dt><dd><a href="${esc(S.map)}" target="_blank" rel="noopener">Googleマップで見る</a></dd>`;
 $("#fIg").href=S.instagram;
 $("#talk").innerHTML=S.talk.map(x=>`<li>${esc(x)}</li>`).join("");
 $("#mailA").textContent=C.mail;$("#mailA").href="mailto:"+C.mail;$("#fDetail").href=S.detailUrl;
@@ -614,7 +610,7 @@ $("#prev").addEventListener("click",()=>step(-1));$("#next").addEventListener("c
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});rail.tabIndex=0;
 
 /* 構造化データ（教室・説明会・FAQ） */
-const ld=[{"@context":"https://schema.org","@type":"EducationalOrganization","name":"CEOキッズアカデミー "+S.name,"telephone":S.tel,"address":S.address,"url":S.detailUrl,"parentOrganization":{"@type":"Organization","name":"CEOキッズアカデミー","url":"https://ceokidsacademy.com/"}},
+const ld=[{"@context":"https://schema.org","@type":"EducationalOrganization","name":"CEOキッズアカデミー "+S.name,"address":S.address,"url":S.detailUrl,"parentOrganization":{"@type":"Organization","name":"CEOキッズアカデミー","url":"https://ceokidsacademy.com/"}},
  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":C.faq.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}];
 if(!S.eventsTentative)S.events.filter(e=>e.iso).forEach(e=>ld.push({"@context":"https://schema.org","@type":"Event","name":"CEOキッズアカデミー "+S.name+" 保護者説明会","startDate":e.iso+":00+09:00","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":S.detailUrl},"organizer":{"@type":"Organization","name":"CEOキッズアカデミー","url":"https://ceokidsacademy.com/"},"isAccessibleForFree":true}));
 const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
