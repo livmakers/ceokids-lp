@@ -196,6 +196,16 @@ header .btn{min-height:44px;font-size:14px;padding:0 18px;box-shadow:0 4px 0 #b8
 .chip small{display:block;font-weight:700;font-size:13px;color:#6b6758}
 .chip[aria-pressed=true]{border-color:var(--red);background:#fff1ef;box-shadow:0 0 0 2px var(--red) inset}
 .note{font-size:13px;color:#6b6758}
+.fm{display:grid;gap:14px;margin-top:6px}
+.fm label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.fm label span{display:inline-block;margin-left:8px;font-size:11px;background:var(--red);color:#fff;padding:1px 7px;border-radius:4px;vertical-align:2px}
+.fm input,.fm select,.fm textarea{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:none;border-color:var(--blue)}
+.fm .btn{width:100%;margin-top:6px}
+.pick{margin:0;padding:12px 16px;background:var(--paper);border-radius:12px;font-size:15px}
+.pick b{color:var(--red)}
+.err{margin:0;color:var(--red);font-weight:700;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .go{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .go .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .how{margin:18px 0 0;padding:14px 18px;background:var(--paper);border-radius:12px;font-size:14.5px}
@@ -378,11 +388,21 @@ footer a{color:#fff}
       <h3>1. 参加したい日程をタップ</h3>
       <div class="chips" id="chips" role="group" aria-label="説明会の日程"></div>
       <p class="note" id="evNote"></p>
-      <h3 style="margin-top:22px">2. 申込フォームへ</h3>
-      <div class="go">
-        <a class="btn" id="goBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">この日程で申し込む</a>
-      </div>
-      <p class="how" id="how">日程を選ぶと、ここに案内が出ます。</p>
+      <h3 style="margin-top:22px">2. お名前と連絡先を入れて送信</h3>
+      <form id="fm" class="fm" method="post" action="send.php" novalidate>
+        <input type="hidden" name="date" id="fDate">
+        <input type="hidden" name="school" id="fSchool">
+        <div class="hp" aria-hidden="true"><label>空欄のまま<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="pick" id="how">まず上で日程をタップしてください。</p>
+        <label>保護者のお名前<span>必須</span><input name="name" required autocomplete="name" placeholder="例）山田 花子"></label>
+        <label>メールアドレス<span>必須</span><input name="email" type="email" required autocomplete="email" placeholder="Zoomの参加URLをお送りします"></label>
+        <label>電話番号<span>必須</span><input name="tel" type="tel" required autocomplete="tel" placeholder="例）090-1234-5678"></label>
+        <label>お子さんの学年<select name="grade"><option value="">選択してください</option><option>年長〜小学2年生</option><option>小学3〜4年生</option><option>小学5〜6年生</option><option>中学生</option><option>高校生</option><option>大学生</option></select></label>
+        <label>ご質問など（任意）<textarea name="note" rows="3"></textarea></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="btn" id="goBtn" type="submit">この日程で申し込む（無料）</button>
+        <p class="note">送信後、事務局からZoomの参加URLをメールでお送りします。</p>
+      </form>
       <p class="tel">お電話でも受付中　<a id="telA" href="tel:0788621104">078-862-1104</a><br><span class="note" id="telNote">IGK神戸／受付 平日 8:00〜19:00</span></p>
       <p class="tel mail">メールでのお問い合わせ　<a id="mailA" href="mailto:info@ceokidsacademy.com">info@ceokidsacademy.com</a></p>
     </div>
@@ -554,17 +574,23 @@ $("#talk").innerHTML=S.talk.map(x=>`<li>${esc(x)}</li>`).join("");
 $("#mailA").textContent=C.mail;$("#mailA").href="mailto:"+C.mail;$("#fDetail").href=S.detailUrl;
 $("#evNote").textContent=S.eventsTentative?"※日程は確定次第こちらに掲載します（現在の表示は仮の日程です）。":(S.eventsNote||"");
 
-/* 申込：日程を選ぶ → 希望日時を自動コピー → 既存フォームの欄に貼るだけ */
-const go=$("#goBtn");go.href=S.formUrl;let pick=null;
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)};
+/* 申込：日程を選ぶ → LP内フォームで送信（send.php → thanks.html） */
+let pick=null;
 const now=new Date();S.events=S.events.filter(e=>!e.iso||new Date(e.iso+":00+09:00")>now);
+$("#fSchool").value=S.name;
 $("#chips").innerHTML=S.events.map((e,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(e.label)}<small>${esc(e.sub)}</small></button>`).join("");
 $("#chips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b?"true":"false"));
-  pick=S.events[+b.dataset.i];go.setAttribute("aria-disabled","false");
-  $("#how").innerHTML=`選んだ日程：<b>${esc(pick.label)} ${esc(pick.sub)}</b><br>ボタンを押すと希望日時が自動でコピーされます。フォームの「お問い合わせ内容／説明会・体験の希望日時」欄に<b>貼り付けるだけ</b>で完了です。`;});
-go.addEventListener("click",()=>{if(!pick)return;try{window.fbq&&fbq('trackCustom','ApplyClick',{date:pick.label})}catch(e){}const txt=`【保護者説明会 希望】${S.name} ${pick.label} ${pick.sub}`;
-  try{navigator.clipboard.writeText(txt).then(()=>toast("希望日時をコピーしました。フォームに貼り付けてください"),()=>{})}catch(e){}});
+  pick=S.events[+b.dataset.i];$("#fDate").value=pick.label+" "+pick.sub;$("#fErr").textContent="";
+  $("#how").innerHTML=`選んだ日程：<b>${esc(pick.label)} ${esc(pick.sub)}</b>`;});
+$("#fm").addEventListener("submit",ev=>{const f=ev.target;let m="";
+  if(!pick)m="説明会の日程を上から選んでください。";
+  else if(!f.name.value.trim())m="お名前を入れてください。";
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()))m="メールアドレスを確認してください。";
+  else if(f.tel.value.replace(/[^0-9]/g,"").length<10)m="電話番号を確認してください。";
+  if(m){ev.preventDefault();$("#fErr").textContent=m;if(!pick)$("#entry").scrollIntoView({behavior:"smooth"});return}
+  try{window.fbq&&fbq('trackCustom','ApplySubmit',{date:pick.label})}catch(e){}
+  $("#goBtn").disabled=true;$("#goBtn").textContent="送信中…";});
 
 /* スクロール演出・追従ボタン */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
