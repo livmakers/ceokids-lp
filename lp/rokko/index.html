@@ -7,6 +7,14 @@
 <title>CEOキッズアカデミー 六甲教室 春の新クラス</title>
 <meta name="claude:search" content="子ども向け起業家教室の六甲教室を紹介する、広告用のランディングページ。生徒のクラウドファンディング達成額やコンテスト受賞などの実績、新クラスの日程、講師、料金、アクセスを掲載し、保護者説明会の日程を選んで申し込める。青と黄色の大胆な配色で、写真を大きく使った縦長の募集ページ。">
 <meta name="description" content="話題の子ども向け起業スクール。小学6年生が111人から548,000円を集めた教室。CEOキッズアカデミー直営校 六甲教室、2027年春の新クラス生徒募集。無料の保護者説明会受付中。">
+<script>
+/* Meta広告ピクセル：IDを入れるだけで動く（空のままなら何もしない） */
+window.META_PIXEL_ID = "";
+if (window.META_PIXEL_ID) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', window.META_PIXEL_ID); fbq('track', 'PageView');
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -228,7 +236,7 @@ footer a{color:#fff}
 
 <header>
   <div class="wrap">
-    <div class="logo"><b>CEOキッズアカデミー</b><span id="hName">直営校 六甲教室</span></div>
+    <div class="logo"><b>CEOキッズアカデミー</b><span id="hName">全国オンライン受講</span></div>
     <a class="btn" href="#entry">説明会を予約</a>
   </div>
 </header>
@@ -384,8 +392,8 @@ footer a{color:#fff}
 <section class="access">
   <div class="wrap">
     <div>
-      <span class="kick">アクセス</span>
-      <h2 id="aName">直営校 六甲教室</h2>
+      <span class="kick">運営・講師</span>
+      <h2 id="aName">CEOキッズアカデミー</h2>
       <dl id="adl"></dl>
     </div>
     <div>
@@ -414,9 +422,12 @@ const SCHOOL = {
   area: "神戸市灘区",
   tag: "2027年春 新クラス生徒募集",
   // ファーストビュー：何の教室か一瞬で分かる部分
-  heroSchool: "六甲教室（神戸市灘区）",
+  headerLabel: "全国オンライン受講",
+  heroSchool: "オンライン受講（全国から参加できます）",
+  heroNote: "オンラインは全国どこからでも受講OK。教室での受講は JR六甲道駅 徒歩5分／阪急六甲駅 徒歩6分",
+  teacherLabel: "直営校 六甲教室　野崎 智世 先生",
   heroTarget: "小学3年生〜大学生",
-  heroPoints: ["お金と仕事の仕組みを学ぶ","JR六甲道駅 徒歩5分","オンラインも選べる","無料説明会 受付中"],
+  heroPoints: ["お金と仕事の仕組みを学ぶ","全国どこからでもオンライン","神戸・六甲の教室でも受講可","無料説明会 受付中"],
   access: "JR六甲道駅 徒歩5分／阪急六甲駅 徒歩6分　オンラインクラスもあり",
   address: "〒657-0029 兵庫県神戸市灘区日尾町2-2-7 西洋建物4F（IGKアフタースクール六甲校 内）",
   tel: "078-862-1104", telNote: "IGK神戸／受付 平日 8:00〜19:00",
@@ -452,8 +463,8 @@ const SCHOOL = {
     {img:"img/contest.jpg", t:"受賞", h:"CEOキッズビジネスコンテスト 2位", p:"全国の生徒が事業計画を競う第5回大会の決勝で2位に入賞。"}
   ],
   classes: [
+    {badge:"オンライン（全国）", h:"子ども起業家アドバンスコース 金曜クラス", when:"第1・第3金曜 20:00〜21:00", p:"新小学3年生〜大学生／月2回", start:"2027年3月5日（金）開講"},
     {badge:"教室で受講", h:"子ども起業家アドバンスコース 日曜クラス", when:"第1・第3日曜 9:00〜10:00", p:"新小学3年生〜大学生／月2回", start:"2027年2月7日（日）開講"},
-    {badge:"オンライン", h:"子ども起業家アドバンスコース 金曜クラス", when:"第1・第3金曜 20:00〜21:00", p:"新小学3年生〜大学生／月2回", start:"2027年3月5日（金）開講"},
     {badge:"オンライン", h:"総合型選抜・留学奨学金 受験対策コース", when:"曜日・時間は調整中", p:"中学生〜高校2年生", start:"2027年2月開講"}
   ],
   // 説明会で話す内容（教室ごとに変えられる）
@@ -521,9 +532,9 @@ const COMMON = {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S=SCHOOL,C=COMMON;
-$("#hName").textContent=S.name;$("#hSchool").textContent=S.heroSchool;$("#hTarget").textContent=S.heroTarget;
-$("#pts").innerHTML=S.heroPoints.map(x=>`<li>${esc(x)}</li>`).join("");$("#aName").textContent=S.name;$("#hTag").textContent=S.tag;$("#hAccess").textContent=S.access;
-$("#cTitle").textContent=S.name.replace("直営校 ","")+" "+S.tag.replace("生徒募集","");
+$("#hName").textContent=S.headerLabel||S.name;$("#hSchool").textContent=S.heroSchool;$("#hTarget").textContent=S.heroTarget;
+$("#pts").innerHTML=S.heroPoints.map(x=>`<li>${esc(x)}</li>`).join("");$("#hTag").textContent=S.tag;$("#hAccess").textContent=S.heroNote||S.access;
+$("#cTitle").textContent=S.tag.replace("生徒募集","")+"（オンライン・教室）";
 $("#proof").innerHTML=S.proof.map(x=>`<li><span class="n">${x.n}</span><span class="d">${esc(x.d)}</span></li>`).join("");
 $("#cmp").innerHTML=`<div class="row hd"><div class="k"></div><div class="a">よくある習い事</div><div class="b">CEOキッズアカデミー</div></div>`+C.ruler.map(r=>`<div class="row"><div class="k">${esc(r.k)}</div><div class="a">${esc(r.a)}</div><div class="b">${esc(r.b)}</div></div>`).join("");
 $("#rail").innerHTML=S.stories.map(x=>`<article class="card"><img src="${esc(x.img)}" alt="${esc(x.h)}" loading="lazy"><div><b>${esc(x.t)}</b><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></article>`).join("");
@@ -536,7 +547,8 @@ $("#media").innerHTML=C.media.map(x=>`<div><small>${esc(x.k)}</small><b>${esc(x.
 $("#gl").innerHTML=C.grads.map(x=>`<div><b>${esc(x.a)}</b><p>${esc(x.p)}</p></div>`).join("");
 $("#pt").innerHTML=C.price.map(x=>`<div><b>${esc(x.b)}</b><strong>${esc(x.v)}</strong><small>${esc(x.u)}</small></div>`).join("");
 $("#faq").innerHTML=C.faq.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("");
-$("#adl").innerHTML=[["住所",S.address],["アクセス",S.access],["電話",S.tel+"（"+S.telNote+"）"],["メール",C.mail]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")+`<dt>地図</dt><dd><a href="${esc(S.map)}" target="_blank" rel="noopener">Googleマップで見る</a></dd>`;
+$("#adl").innerHTML=[["運営","CEOキッズアカデミー"],["講師担当",S.teacherLabel||S.teacher.name],["受講方法","オンライン（全国どこからでも）／教室（神戸市灘区）"],["教室所在地",S.address],["教室アクセス",S.access],["電話",S.tel+"（"+S.telNote+"）"],["メール",C.mail]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")+`<dt>地図</dt><dd><a href="${esc(S.map)}" target="_blank" rel="noopener">Googleマップで見る</a></dd>`;
+$("#telA").addEventListener("click",()=>{try{window.fbq&&fbq('track','Contact')}catch(e){}});
 $("#telA").textContent=S.tel;$("#telA").href="tel:"+S.tel.replace(/-/g,"");$("#telNote").textContent=S.telNote;
 $("#fIg").href=S.instagram;
 $("#talk").innerHTML=S.talk.map(x=>`<li>${esc(x)}</li>`).join("");
@@ -552,7 +564,7 @@ $("#chips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b?"true":"false"));
   pick=S.events[+b.dataset.i];go.setAttribute("aria-disabled","false");
   $("#how").innerHTML=`選んだ日程：<b>${esc(pick.label)} ${esc(pick.sub)}</b><br>ボタンを押すと希望日時が自動でコピーされます。フォームの「お問い合わせ内容／説明会・体験の希望日時」欄に<b>貼り付けるだけ</b>で完了です。`;});
-go.addEventListener("click",()=>{if(!pick)return;const txt=`【保護者説明会 希望】${S.name} ${pick.label} ${pick.sub}`;
+go.addEventListener("click",()=>{if(!pick)return;try{window.fbq&&fbq('trackCustom','ApplyClick',{date:pick.label})}catch(e){}const txt=`【保護者説明会 希望】${S.name} ${pick.label} ${pick.sub}`;
   try{navigator.clipboard.writeText(txt).then(()=>toast("希望日時をコピーしました。フォームに貼り付けてください"),()=>{})}catch(e){}});
 
 /* スクロール演出・追従ボタン */
