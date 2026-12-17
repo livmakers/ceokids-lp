@@ -34,7 +34,7 @@ $ok = mb_send_mail($TO, "【LP申込】説明会 $date／$name 様", $body, $hea
 
 // 申込者への受付確認
 $body2 = "$name 様\n\nCEOキッズアカデミーの保護者説明会にお申し込みいただき、ありがとうございます。\n以下の内容で受け付けました。\n\n【希望日程】$date（オンライン・Zoom）\n\n"
-       . "説明会の詳細（オンラインはZoomのURL、教室は場所のご案内）は、事務局からあらためてメールでお送りします。\n※時間は1時間を目安としておりますが、多少前後することがあるため余裕を持ってご参加ください。\n\n"
+       . "Zoomの参加URLは、事務局からあらためてメールでお送りします。\n※時間は1時間を目安としておりますが、多少前後することがあるため余裕を持ってご参加ください。\n\n"
        . "ご不明な点は info@ceokidsacademy.com までお問い合わせください。\n\nCEOキッズアカデミー\nhttps://ceokidsacademy.com/\n";
 $headers2 = "From: ".mb_encode_mimeheader('CEOキッズアカデミー')." <$FROM>\r\nReply-To: $TO";
 @mb_send_mail($email, '【CEOキッズアカデミー】説明会のお申し込みを受け付けました', $body2, $headers2, "-f$FROM");

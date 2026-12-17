@@ -405,13 +405,13 @@ footer a{color:#fff}
         <div class="hp" aria-hidden="true"><label>空欄のまま<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="pick" id="how">まず上で日程をタップしてください。</p>
         <label><b class="lt">保護者のお名前<span>必須</span></b><input name="name" required autocomplete="name" placeholder="例）山田 花子"></label>
-        <label><b class="lt">メールアドレス<span>必須</span></b><input name="email" type="email" required autocomplete="email" placeholder="説明会のご案内をお送りします"></label>
+        <label><b class="lt">メールアドレス<span>必須</span></b><input name="email" type="email" required autocomplete="email" placeholder="Zoomの参加URLをお送りします"></label>
         <label><b class="lt">電話番号<span>必須</span></b><input name="tel" type="tel" required autocomplete="tel" placeholder="例）090-1234-5678"></label>
         <label>お子さんの学年<select name="grade"><option value="">選択してください</option><option>年長〜小学2年生</option><option>小学3〜4年生</option><option>小学5〜6年生</option><option>中学生</option><option>高校生</option><option>大学生</option></select></label>
         <label>ご質問など（任意）<textarea name="note" rows="3"></textarea></label>
         <p class="err" id="fErr" role="alert"></p>
         <button class="btn" id="goBtn" type="submit">この日程で申し込む（無料）</button>
-        <p class="note">送信後、事務局から説明会のご案内（オンラインはZoomのURL）をメールでお送りします。</p>
+        <p class="note">送信後、事務局からZoomの参加URLをメールでお送りします。</p>
       </form>
       <p class="tel mail">メールでのお問い合わせ　<a id="mailA" href="mailto:info@ceokidsacademy.com">info@ceokidsacademy.com</a></p>
     </div>
@@ -473,11 +473,10 @@ const SCHOOL = {
     {label:"1月22日（金）", sub:"21:30〜／オンライン（約1時間）", iso:"2027-01-22T21:30"},
     {label:"1月25日（月）", sub:"21:30〜／オンライン（約1時間）", iso:"2027-01-25T21:30"},
     {label:"1月28日（木）", sub:"9:00〜／オンライン（約1時間）", iso:"2027-01-28T09:00"},
-    {label:"六甲教室での説明会を希望", sub:"教室で参加／日程は個別にご連絡します", iso:""},
     {label:"ほかの日を相談したい", sub:"個別にご連絡します", iso:""}
   ],
   eventsTentative: false,
-  eventsNote: "日付のボタンはオンライン（Zoom）開催です。六甲教室での参加をご希望の方は「六甲教室での説明会を希望」を選んでください。※時間は1時間を目安としておりますが、多少前後することがあるため余裕を持ってご参加ください。",
+  eventsNote: "説明会は全日程オンライン（Zoom）での開催です。※時間は1時間を目安としておりますが、多少前後することがあるため余裕を持ってご参加ください。",
   proof: [
     {n:"548,000<small>円</small>", d:"小学6年生のクラウドファンディング。支援者111人"},
     {n:"1,103,400<small>円</small>", d:"14歳が考えたカードゲーム「DENDEN」。目標の275％を達成"},
