@@ -2,7 +2,7 @@
 /* CEOキッズアカデミー LP 申込フォーム送信（説明会） */
 mb_language('Japanese'); mb_internal_encoding('UTF-8');
 $TO   = 'info@ceokidsacademy.com';          // 申込の通知先
-$FROM = 'no-reply@livmakers.co.jp';         // 送信元（このサーバーのドメイン）
+$FROM = 'no-reply@ceokidsacademy.com';         // 送信元（このサーバーのドメイン）
 $BACK = './';                               // エラー時の戻り先
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: '.$BACK); exit; }
@@ -28,7 +28,7 @@ if ($err) {
 $when = date('Y-m-d H:i');
 $body = "LPから保護者説明会の申込がありました。\n\n"
       . "【教室】$school\n【希望日程】$date\n【お名前】$name\n【メール】$email\n【電話】$tel\n【お子さんの学年】$grade\n【ご質問など】\n$note\n\n"
-      . "受付日時：$when\n申込ページ：https://livmakers.co.jp/lp/rokko-area/\n";
+      . "受付日時：$when\n申込ページ：https://ceokidsacademy.com/lp/rokko-area/\n";
 $headers = "From: ".mb_encode_mimeheader('CEOキッズアカデミー LP')." <$FROM>\r\nReply-To: $email";
 $ok = mb_send_mail($TO, "【LP申込】説明会 $date／$name 様", $body, $headers, "-f$FROM");
 
